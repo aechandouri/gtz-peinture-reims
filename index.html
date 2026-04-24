@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTZ Peinture — Artisan Peintre à Reims | Peinture & Rénovation Witry-lès-Reims</title>
+<meta name="description" content="GTZ Peinture, artisan peintre à Witry-lès-Reims. Peinture intérieure & extérieure, revêtements sols & murs, parquet flottant, ravalement façade, travaux suite sinistre. Devis gratuit 48h.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;0,6..96,900;1,6..96,400;1,6..96,700;1,6..96,900&family=Kumbh+Sans:wght@300;400;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"GTZ Peinture","address":{"@type":"PostalAddress","streetAddress":"62 Avenue de Reims","addressLocality":"Witry-lès-Reims","postalCode":"51420","addressCountry":"FR"},"geo":{"@type":"GeoCoordinates","latitude":49.2894081,"longitude":4.1187042},"telephone":"+33638536492","openingHours":"Mo-Fr 08:00-19:00","priceRange":"€€","areaServed":{"@type":"AdministrativeArea","name":"Marne"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Prestations","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Peinture intérieure"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Peinture extérieure"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Ravalement de façade"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Travaux suite sinistre"}}]}}
+</script>
+<style>
+/* ─── TOKENS ─── */
+:root{
+  --bg:      oklch(97%  0.008 78);
+  --sf:      oklch(93%  0.010 78);
+  --sf2:     oklch(88%  0.014 78);
+  --acc:     oklch(36%  0.148 28);
+  --acc2:    oklch(53%  0.110 46);
+  --ink:     oklch(13%  0.012 240);
+  --mid:     oklch(44%  0.008 240);
+  --bd:      oklch(80%  0.018 78);
+  --ff-d:'Bodoni Moda',Georgia,serif;
+  --ff-b:'Kumbh Sans',system-ui,sans-serif;
+  --s4:4px;--s8:8px;--s16:16px;--s24:24px;--s32:32px;--s48:48px;--s64:64px;--s96:96px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--ff-b);font-weight:400;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:inherit;border:none;background:none}
+
+/* ─── CANVAS ─── */
+#grain,#particles{position:fixed;inset:0;pointer-events:none}
+#grain{z-index:2;opacity:1}
+#particles{z-index:1}
+
+/* ─── CURSOR ─── */
+.csr{
+  position:fixed;width:14px;height:14px;border-radius:50%;
+  background:var(--acc);mix-blend-mode:multiply;opacity:0.28;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:transform .12s ease,opacity .2s;
+}
+.csr.big{transform:translate(-50%,-50%) scale(4);opacity:0.08}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:var(--s16) var(--s64);
+  background:transparent;border-bottom:1px solid transparent;
+  transition:background .3s,border-color .3s,box-shadow .3s;
+}
+nav.on{
+  background:oklch(97% 0.008 78/.94);
+  border-color:var(--bd);
+  backdrop-filter:blur(14px);
+  box-shadow:0 2px 24px oklch(13% 0.012 240/.05);
+}
+.nav-logo{
+  font-family:var(--ff-d);font-style:italic;font-weight:900;
+  font-size:1.45rem;letter-spacing:-.01em;color:var(--ink);
+}
+.nav-logo b{color:var(--acc);font-style:normal}
+.nav-sub{
+  font-size:.7rem;font-weight:400;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--mid);
+}
+.nav-r{display:flex;align-items:center;gap:var(--s16)}
+.nav-tel{font-size:.82rem;font-weight:700;color:var(--ink)}
+.btn-a{
+  display:inline-flex;align-items:center;
+  padding:10px 22px;background:var(--acc);
+  color:oklch(97% 0.006 78);font-family:var(--ff-b);
+  font-weight:700;font-size:.78rem;letter-spacing:.12em;
+  text-transform:uppercase;border-radius:2px;
+  transition:background .2s,transform .1s;
+}
+.btn-a:hover{background:oklch(29% 0.148 28);transform:translateY(-1px)}
+.btn-o{
+  display:inline-flex;align-items:center;
+  padding:10px 22px;border:1.5px solid var(--ink);
+  color:var(--ink);font-family:var(--ff-b);
+  font-weight:700;font-size:.78rem;letter-spacing:.12em;
+  text-transform:uppercase;border-radius:2px;
+  transition:background .2s,color .2s;
+}
+.btn-o:hover{background:var(--ink);color:var(--bg)}
+
+/* ─── HERO ─── */
+.hero{
+  position:relative;min-height:100svh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:140px var(--s64) var(--s96);
+  overflow:hidden;
+}
+.hero-wm{
+  position:absolute;right:-4%;top:50%;
+  transform:translateY(-52%);
+  font-family:var(--ff-d);font-style:italic;font-weight:900;
+  font-size:clamp(9rem,22vw,21rem);
+  color:var(--acc);opacity:.04;
+  line-height:1;pointer-events:none;user-select:none;white-space:nowrap;
+}
+.hero-brush{
+  position:absolute;right:0;top:50%;
+  transform:translateY(-55%);
+  width:clamp(260px,40vw,560px);
+  opacity:.07;pointer-events:none;
+}
+.hero-ey{
+  font-size:.68rem;font-weight:700;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--mid);margin-bottom:var(--s32);
+}
+.hero h1{
+  font-family:var(--ff-b);font-weight:700;
+  font-size:clamp(2.6rem,6.5vw,6rem);
+  line-height:1.0;letter-spacing:-.03em;
+  max-width:12em;
+}
+.hero h1 em{
+  display:block;
+  font-family:var(--ff-d);font-style:italic;font-weight:900;
+  font-size:1.16em;color:var(--acc);
+  letter-spacing:-.02em;line-height:1.1;
+}
+.hero-sub{
+  font-size:clamp(.9rem,1.3vw,1.05rem);font-weight:300;
+  color:var(--mid);max-width:52ch;line-height:1.75;
+  margin:var(--s32) 0 var(--s48);
+}
+.hero-acts{display:flex;gap:var(--s16);flex-wrap:wrap}
+.hero-strip{
+  display:flex;flex-wrap:wrap;
+  margin-top:var(--s64);
+  border-top:1px solid var(--bd);
+  border-bottom:1px solid var(--bd);
+}
+.hs-item{
+  padding:var(--s16) var(--s32);
+  font-size:.68rem;font-weight:700;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--mid);
+  display:flex;align-items:center;gap:var(--s8);
+}
+.hs-item:not(:last-child){border-right:1px solid var(--bd)}
+.hs-v{
+  font-family:var(--ff-d);font-style:italic;font-weight:900;
+  font-size:1.1rem;color:var(--acc);letter-spacing:0;
+}
+
+/* ─── SECTION SHELL ─── */
+.sec{padding:var(--s96) 0}
+.sec.bg{background:var(--sf)}
+.sec.bg2{background:var(--sf2)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--s64);width:100%}
+.ey{
+  font-size:.68rem;font-weight:700;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--acc);margin-bottom:var(--s16);
+}
+.sh{
+  font-family:var(--ff-d);font-style:italic;font-weight:900;
+  font-size:clamp(1.9rem,4vw,3.4rem);
+  line-height:1.1;letter-spacing:-.02em;
+  margin-bottom:var(--s48);
+}
+.sh strong{font-style:normal;font-family:var(--ff-b);font-weight:700}
+
+/* ─── SERVICES ─── */
+.svc-hd{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:var(--s48);align-items:end;margin-bottom:var(--s48);
+}
+.svc-intro{
+  font-size:.9rem;font-weight:300;color:var(--mid);
+  line-height:1.75;align-self:end;
+}
+.sr{
+  display:grid;grid-template-columns:4.5rem 1fr;
+  gap:var(--s32);padding:var(--s24) var(--s16);
+  border-bottom:1px solid var(--bd);
+  transition:background .2s,transform .15s;
+  cursor:default;align-items:start;
+}
+.sr:first-of-type{border-top:1px solid var(--bd)}
+.sr:hover{background:var(--sf)}
+.sr-n{
+  font-family:var(--ff-d);font-style:italic;font-weight:900;
+  font-size:1.7rem;color:var(--bd);line-height:1;
+  padding-top:3px;transition:color .2s;
+}
+.sr:hover .sr-n{color:var(--acc)}
+.sr-name{
+  font-weight:700;font-size:1.05rem;
+  letter-spacing:-.01em;margin-bottom:var(--s8);
+}
+.sr-desc{
+  font-size:.86rem;font-weight:300;color:var(--mid);
+  line-height:1.6;max-width:60ch;
+}
+.sr-tag{
+  display:inline-block;margin-top:var(--s8);
+  font-size:.63rem;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--acc);
+  padding:3px 8px;background:oklch(36% 0.148 28/.08);
+  border-radius:2px;
+}
+
+/* ─── SAVOIR-FAIRE ─── */
+.sf-wrap{position:relative;overflow:hidden}
+.sf-bg{
+  position:absolute;right:-3%;top:50%;
+  transform:translateY(-50%);
+  font-family:var(--ff-d);font-style:italic;font-weight:900;
+  font-size:clamp(10rem,26vw,24rem);
+  color:var(--sf2);line-height:1;
+  pointer-events:none;user-select:none;
+}
+.sf-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  position:relative;z-index:1;
+}
+.sf-item{
+  padding:var(--s32) var(--s24);
+  border-bottom:1px solid var(--bd);
+}
+.sf-item:nth-child(-n+3){border-top:1px solid var(--bd)}
+.sf-item:not(:nth-child(3n)){border-right:1px solid var(--bd)}
+.sf-n{
+  font-family:var(--ff-d);font-style:italic;font-weight:900;
+  font-size:2.4rem;color:oklch(36% 0.148 28/.15);
+  line-height:1;margin-bottom:var(--s16);
+}
+.sf-name{
+  font-weight:700;font-size:.85rem;
+  letter-spacing:.10em;text-transform:uppercase;
+  margin-bottom:var(--s8);
+}
+.sf-desc{
+  font-size:.83rem;font-weight:300;
+  color:var(--mid);line-height:1.65;
+}
+
+/* ─── ÉTAPES ─── */
+.et-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--bd);border-radius:3px;
+}
+.et{padding:var(--s32) var(--s24);position:relative}
+.et:not(:last-child)::after{
+  content:'';position:absolute;right:0;
+  top:var(--s32);bottom:var(--s32);
+  width:1px;background:var(--bd);
+}
+.et-n{
+  font-family:var(--ff-d);font-style:italic;font-weight:900;
+  font-size:3.2rem;color:oklch(36% 0.148 28/.14);
+  line-height:1;margin-bottom:var(--s16);
+}
+.et-t{font-weight:700;font-size:.92rem;margin-bottom:var(--s8)}
+.et-d{font-size:.82rem;font-weight:300;color:var(--mid);line-height:1.6}
+
+/* ─── FORM ─── */
+.fm-wrap{
+  display:grid;grid-template-columns:1fr 1.45fr;
+  gap:var(--s64);align-items:start;
+}
+.fm-trust .sh{margin-bottom:var(--s32)}
+.tr-list{display:flex;flex-direction:column;gap:var(--s16)}
+.tr-item{display:flex;align-items:flex-start;gap:var(--s16);font-size:.86rem}
+.tr-dot{
+  width:7px;height:7px;border-radius:50%;background:var(--acc);
+  flex-shrink:0;margin-top:5px;
+}
+.tr-item strong{font-weight:700;display:block;margin-bottom:2px}
+.tr-item span{color:var(--mid);font-weight:300}
+.fm-box{
+  background:white;padding:var(--s32);
+  border-radius:4px;
+  box-shadow:0 6px 48px oklch(13% 0.012 240/.08);
+}
+.fm-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--s16)}
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:var(--s16)}
+.fg label{
+  font-size:.67rem;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mid);
+}
+.fg input,.fg select,.fg textarea{
+  padding:11px 13px;
+  border:1.5px solid var(--bd);border-radius:2px;
+  font-family:var(--ff-b);font-size:.88rem;
+  background:var(--bg);color:var(--ink);
+  transition:border-color .2s;outline:none;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--acc)}
+.fg textarea{resize:vertical;min-height:96px}
+.fm-sub{
+  width:100%;padding:13px;
+  background:var(--acc);color:oklch(97% 0.006 78);
+  font-family:var(--ff-b);font-weight:700;font-size:.8rem;
+  letter-spacing:.14em;text-transform:uppercase;
+  border-radius:2px;border:none;cursor:pointer;
+  transition:background .2s,transform .1s;
+}
+.fm-sub:hover{background:oklch(29% 0.148 28);transform:translateY(-1px)}
+
+/* ─── MAPS ─── */
+.maps-s{height:400px;overflow:hidden}
+.maps-s iframe{width:100%;height:100%;border:none;filter:sepia(0.08) saturate(0.85)}
+
+/* ─── FOOTER ─── */
+footer{background:var(--ink);color:oklch(60% 0.010 240);padding:var(--s64) var(--s64) var(--s32)}
+.ft-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr;
+  gap:var(--s64);max-width:1200px;margin:0 auto var(--s32);
+}
+.ft-logo{
+  font-family:var(--ff-d);font-style:italic;font-weight:900;
+  font-size:1.5rem;color:oklch(96% 0.006 78);margin-bottom:var(--s16);
+}
+.ft-logo b{color:oklch(66% 0.10 28);font-style:normal}
+.ft-p{font-size:.82rem;font-weight:300;line-height:1.65}
+.ft-h{
+  font-size:.66rem;font-weight:700;letter-spacing:.18em;
+  text-transform:uppercase;color:oklch(40% 0.006 240);
+  margin-bottom:var(--s16);
+}
+.ft-links{display:flex;flex-direction:column;gap:var(--s8)}
+.ft-links a{font-size:.82rem;font-weight:300;transition:color .2s}
+.ft-links a:hover{color:oklch(90% 0.006 78)}
+.ft-bot{
+  max-width:1200px;margin:0 auto;
+  padding-top:var(--s24);
+  border-top:1px solid oklch(22% 0.008 240);
+  display:flex;justify-content:space-between;
+  font-size:.7rem;color:oklch(36% 0.006 240);
+}
+
+/* ─── MOBILE BAR ─── */
+.mob-bar{
+  display:none;position:fixed;bottom:0;left:0;right:0;z-index:200;
+  background:white;border-top:1px solid var(--bd);
+  padding:var(--s16);gap:var(--s8);
+  box-shadow:0 -4px 28px oklch(13% 0.012 240/.10);
+}
+.mob-bar .btn-a,.mob-bar .btn-o{flex:1;justify-content:center;padding:12px 16px;font-size:.74rem}
+
+/* ─── FADE-UP ─── */
+.fu{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.fu.vis{opacity:1;transform:none}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:960px){
+  nav{padding:var(--s16) var(--s32)}
+  .nav-sub{display:none}
+  .hero{padding:116px var(--s32) var(--s64)}
+  .hero-wm{font-size:clamp(5rem,16vw,11rem)}
+  .hero-brush{width:clamp(200px,32vw,380px);opacity:.05}
+  .svc-hd{grid-template-columns:1fr}
+  .sf-grid{grid-template-columns:1fr 1fr}
+  .sf-item:nth-child(-n+3){border-top:none}
+  .sf-item:nth-child(-n+2){border-top:1px solid var(--bd)}
+  .sf-item:nth-child(odd){border-right:1px solid var(--bd)}
+  .sf-item:nth-child(even){border-right:none}
+  .sf-item:nth-child(-n+2){border-top:1px solid var(--bd)}
+  .et-grid{grid-template-columns:1fr 1fr}
+  .et:nth-child(2)::after,.et:nth-child(4)::after{display:none}
+  .fm-wrap{grid-template-columns:1fr}
+  .ft-grid{grid-template-columns:1fr 1fr}
+  .ft-grid>:first-child{grid-column:1/-1}
+  .mob-bar{display:flex}
+  body{padding-bottom:68px}
+  .wrap{padding:0 var(--s32)}
+  .sec{padding:var(--s64) 0}
+}
+@media(max-width:600px){
+  .hero h1{font-size:clamp(2rem,9vw,3.4rem)}
+  .hero-strip{flex-direction:column}
+  .hs-item:not(:last-child){border-right:none;border-bottom:1px solid var(--bd)}
+  .sf-grid{grid-template-columns:1fr}
+  .sf-item:nth-child(odd){border-right:none}
+  .sf-item:nth-child(-n+2){border-top:none}
+  .sf-item:first-child{border-top:1px solid var(--bd)}
+  .et-grid{grid-template-columns:1fr}
+  .et:not(:last-child)::after{display:none}
+  .et:not(:last-child){border-bottom:1px solid var(--bd)}
+  .fm-row{grid-template-columns:1fr}
+  .ft-grid{grid-template-columns:1fr}
+  footer{padding:var(--s48) var(--s32) var(--s24)}
+  .nav-tel{display:none}
+}
+</style>
+</head>
+<body>
+<canvas id="grain"></canvas>
+<canvas id="particles"></canvas>
+<div class="csr" id="csr"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo"><b>GTZ</b> Peinture</div>
+  <div class="nav-sub">Witry-lès-Reims — Marne (51)</div>
+  <div class="nav-r">
+    <a class="nav-tel" href="tel:0638536492">06 38 53 64 92</a>
+    <a class="btn-a" href="#devis">Devis gratuit</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-wm" aria-hidden="true">GTZ</div>
+
+  <svg class="hero-brush" viewBox="0 0 580 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M0,120 C90,55 210,145 340,95 C460,48 530,120 580,90 L580,170 C530,200 460,128 340,175 C210,222 90,135 0,200 Z" fill="oklch(36% 0.148 28)"/>
+    <path d="M20,160 C110,115 220,175 345,140 C465,106 535,160 580,138 L580,162 C535,184 465,130 345,165 C220,200 110,140 20,185 Z" fill="oklch(36% 0.148 28)" opacity="0.35"/>
+    <path d="M0,90 C50,80 130,100 220,78 C310,56 380,82 440,70 L440,86 C380,98 310,72 220,94 C130,116 50,96 0,106 Z" fill="oklch(36% 0.148 28)" opacity="0.18"/>
+  </svg>
+
+  <p class="hero-ey fu">Artisan Peintre — Witry-lès-Reims, Reims (51)</p>
+  <h1 class="fu">
+    Peinture<br>&amp; Rénovation<br>
+    <em>à <span data-scramble="REIMS">REIMS</span>.</em>
+  </h1>
+  <p class="hero-sub fu">
+    Peinture intérieure et extérieure, revêtements sols &amp; murs, parquet flottant, ravalement de façade et remise en état après sinistre — GTZ Peinture intervient à Witry-lès-Reims et dans toute la Marne.
+  </p>
+  <div class="hero-acts fu">
+    <a class="btn-a" href="#devis">Demander un devis gratuit</a>
+    <a class="btn-o" href="tel:0638536492">06 38 53 64 92</a>
+  </div>
+
+  <div class="hero-strip fu">
+    <div class="hs-item"><span class="hs-v">6</span> SAVOIR-FAIRE</div>
+    <div class="hs-item"><span class="hs-v">48H</span> RÉPONSE DEVIS</div>
+    <div class="hs-item"><span class="hs-v">RC</span> PRO ASSURÉE</div>
+    <div class="hs-item"><span class="hs-v">0€</span> DEVIS GRATUIT</div>
+    <div class="hs-item"><span class="hs-v">51</span> MARNE</div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<div class="sec">
+  <div class="wrap">
+    <div class="svc-hd">
+      <div>
+        <p class="ey fu">Nos prestations</p>
+        <h2 class="sh fu"><em>Six</em> métiers,<br><strong>un seul artisan.</strong></h2>
+      </div>
+      <p class="svc-intro fu">GTZ Peinture maîtrise l'ensemble des corps de métier liés à la finition et à la rénovation. Du premier coup de pinceau à la pose du parquet — un seul interlocuteur, de A à Z.</p>
+    </div>
+
+    <div class="sr tilt fu">
+      <div class="sr-n">01</div>
+      <div>
+        <div class="sr-name">Peinture intérieure</div>
+        <div class="sr-desc">Salons, chambres, cuisines, couloirs, plafonds. Préparation des supports, rebouchage, enduit, application soignée en deux couches. Finitions lisses, veloutées ou satinées selon vos envies.</div>
+      </div>
+    </div>
+    <div class="sr tilt fu">
+      <div class="sr-n">02</div>
+      <div>
+        <div class="sr-name">Peinture extérieure</div>
+        <div class="sr-desc">Façades, volets, appuis de fenêtres et petites maçonneries. Nettoyage haute pression, traitement anti-mousse, sous-couche d'accrochage et finition durable aux intempéries.</div>
+      </div>
+    </div>
+    <div class="sr tilt fu">
+      <div class="sr-n">03</div>
+      <div>
+        <div class="sr-name">Revêtements sols &amp; murs</div>
+        <div class="sr-desc">Pose de sols souples (PVC, moquette, vinyle), revêtements muraux et faïence adhésive. Préparation méticuleuse du support, pose aux normes, finitions raccordées.</div>
+      </div>
+    </div>
+    <div class="sr tilt fu">
+      <div class="sr-n">04</div>
+      <div>
+        <div class="sr-name">Parquet flottant</div>
+        <div class="sr-desc">Fourniture et pose de parquet flottant clipsable ou collé. Préparation du sol, sous-couche phonique et thermique, pose soignée avec plinthes et finitions.</div>
+      </div>
+    </div>
+    <div class="sr tilt fu">
+      <div class="sr-n">05</div>
+      <div>
+        <div class="sr-name">Ravalement de façade</div>
+        <div class="sr-desc">Décrépissage, rebouchage des fissures, traitement hydrofuge, enduit projeté ou taloché, peinture de façade. Résultat imperméable, durable et esthétique.</div>
+      </div>
+    </div>
+    <div class="sr tilt fu">
+      <div class="sr-n">06</div>
+      <div>
+        <div class="sr-name">Travaux suite sinistre</div>
+        <div class="sr-desc">Remise en état après dégâts des eaux, incendie ou dommage accidentel. Intervention rapide, coordination directe avec votre assurance, rapport de travaux fourni à la réception.</div>
+        <span class="sr-tag">Partenaire assurances</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SAVOIR-FAIRE -->
+<div class="sec bg">
+  <div class="wrap sf-wrap">
+    <div class="sf-bg" aria-hidden="true">06</div>
+    <p class="ey fu">Pourquoi GTZ</p>
+    <h2 class="sh fu" style="max-width:18em">Six raisons de<br><em>nous faire confiance.</em></h2>
+
+    <div class="sf-grid">
+      <div class="sf-item fu">
+        <div class="sf-n">01</div>
+        <div class="sf-name">Préparation soignée</div>
+        <div class="sf-desc">Protection des sols et meubles, ponçage, rebouchage et enduit avant toute application. 70 % de la qualité d'une peinture tient dans la préparation.</div>
+      </div>
+      <div class="sf-item fu">
+        <div class="sf-n">02</div>
+        <div class="sf-name">Produits professionnels</div>
+        <div class="sf-desc">Gammes Tollens, Sikkens, V33 — des peintures aux formulations durables, résistantes, que vous ne trouvez pas en grande surface.</div>
+      </div>
+      <div class="sf-item fu">
+        <div class="sf-n">03</div>
+        <div class="sf-name">Délais tenus</div>
+        <div class="sf-desc">Planning établi dès le devis et respecté. Vous savez quand les travaux commencent, quand ils finissent — sans mauvaise surprise.</div>
+      </div>
+      <div class="sf-item fu">
+        <div class="sf-n">04</div>
+        <div class="sf-name">Devis détaillé gratuit</div>
+        <div class="sf-desc">Devis sans engagement sous 48h, poste par poste. Vous savez exactement ce pour quoi vous payez, avant de signer.</div>
+      </div>
+      <div class="sf-item fu">
+        <div class="sf-n">05</div>
+        <div class="sf-name">RC Pro à jour</div>
+        <div class="sf-desc">Responsabilité civile professionnelle en règle. Vos travaux sont couverts en cas de malfaçon ou de dommage accidentel sur chantier.</div>
+      </div>
+      <div class="sf-item fu">
+        <div class="sf-n">06</div>
+        <div class="sf-name">Expert sinistres</div>
+        <div class="sf-desc">Spécialiste de la remise en état après sinistre. Nous traitons directement avec les compagnies d'assurance pour accélérer votre indemnisation.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ÉTAPES -->
+<div class="sec">
+  <div class="wrap">
+    <p class="ey fu">Comment ça se passe</p>
+    <h2 class="sh fu">Votre chantier<br><em>en 4 étapes.</em></h2>
+
+    <div class="et-grid fu">
+      <div class="et">
+        <div class="et-n">01</div>
+        <div class="et-t">Contact &amp; Devis</div>
+        <div class="et-d">On étudie votre projet ensemble. Devis détaillé et gratuit sous 48h, sans engagement de votre part.</div>
+      </div>
+      <div class="et">
+        <div class="et-n">02</div>
+        <div class="et-t">Préparation</div>
+        <div class="et-d">Protection intégrale des meubles et sols, ponçage, rebouchage, impression. Le socle d'un travail durable.</div>
+      </div>
+      <div class="et">
+        <div class="et-n">03</div>
+        <div class="et-t">Travaux</div>
+        <div class="et-d">Application soignée, dans les règles de l'art. Vous êtes informé de l'avancement à chaque étape.</div>
+      </div>
+      <div class="et">
+        <div class="et-n">04</div>
+        <div class="et-t">Réception</div>
+        <div class="et-d">Nettoyage complet, réception avec vous. Vous ne payez que lorsque vous êtes entièrement satisfait.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DEVIS FORM -->
+<div class="sec bg2" id="devis">
+  <div class="wrap">
+    <div class="fm-wrap">
+      <div class="fm-trust">
+        <p class="ey fu">Devis gratuit</p>
+        <h2 class="sh fu" style="margin-bottom:var(--s32)">Parlons de<br><em>votre projet.</em></h2>
+        <div class="tr-list">
+          <div class="tr-item fu">
+            <div class="tr-dot"></div>
+            <div><strong>Réponse sous 48h</strong><span>Devis détaillé, poste par poste, sans engagement</span></div>
+          </div>
+          <div class="tr-item fu">
+            <div class="tr-dot"></div>
+            <div><strong>Déplacement gratuit</strong><span>On se déplace pour estimer votre chantier sur place</span></div>
+          </div>
+          <div class="tr-item fu">
+            <div class="tr-dot"></div>
+            <div><strong>Zone d'intervention</strong><span>Witry-lès-Reims, Reims et tout le département de la Marne (51)</span></div>
+          </div>
+          <div class="tr-item fu">
+            <div class="tr-dot"></div>
+            <div><strong>Sinistres &amp; urgences</strong><span>Prise en charge prioritaire sur signalement assurance</span></div>
+          </div>
+        </div>
+      </div>
+
+      <form class="fm-box fu" action="#" method="post">
+        <div class="fm-row">
+          <div class="fg">
+            <label for="prenom">Prénom *</label>
+            <input type="text" id="prenom" name="prenom" required placeholder="Votre prénom">
+          </div>
+          <div class="fg">
+            <label for="tel">Téléphone *</label>
+            <input type="tel" id="tel" name="tel" required placeholder="06 XX XX XX XX">
+          </div>
+        </div>
+        <div class="fg">
+          <label for="type">Type de travaux</label>
+          <select id="type" name="type">
+            <option value="">Choisir une prestation</option>
+            <option>Peinture intérieure</option>
+            <option>Peinture extérieure</option>
+            <option>Revêtements sols &amp; murs</option>
+            <option>Parquet flottant</option>
+            <option>Ravalement de façade</option>
+            <option>Travaux suite sinistre</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label for="msg">Décrivez votre projet</label>
+          <textarea id="msg" name="msg" placeholder="Surface approximative, type de pièce, délais souhaités..."></textarea>
+        </div>
+        <button type="submit" class="fm-sub">Envoyer ma demande de devis</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- MAPS -->
+<div class="maps-s">
+  <iframe src="https://maps.google.com/maps?q=49.2894081,4.1187042&t=&z=13&ie=UTF8&iwloc=B&output=embed" allowfullscreen title="GTZ Peinture — Witry-lès-Reims"></iframe>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-grid">
+    <div>
+      <div class="ft-logo"><b>GTZ</b> Peinture</div>
+      <p class="ft-p">Artisan peintre à Witry-lès-Reims. Peinture intérieure &amp; extérieure, revêtements, parquet flottant, ravalement de façade et travaux suite sinistre. Intervention dans toute la Marne (51).</p>
+    </div>
+    <div>
+      <div class="ft-h">Contact</div>
+      <div class="ft-links">
+        <a href="tel:0638536492">06 38 53 64 92</a>
+        <a>62 Av. de Reims</a>
+        <a>51420 Witry-lès-Reims</a>
+        <a href="#devis">Devis gratuit</a>
+      </div>
+    </div>
+    <div>
+      <div class="ft-h">Prestations</div>
+      <div class="ft-links">
+        <a href="#devis">Peinture intérieure</a>
+        <a href="#devis">Peinture extérieure</a>
+        <a href="#devis">Ravalement façade</a>
+        <a href="#devis">Travaux sinistre</a>
+        <a href="#devis">Parquet flottant</a>
+      </div>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <span>© 2026 GTZ Peinture — Witry-lès-Reims (51420)</span>
+    <span>Artisan peintre — Marne (51)</span>
+  </div>
+</footer>
+
+<!-- MOBILE BAR -->
+<div class="mob-bar">
+  <a class="btn-o" href="tel:0638536492">Appeler</a>
+  <a class="btn-a" href="#devis">Devis gratuit</a>
+</div>
+
+<script>
+/* GRAIN */
+(function(){
+  const c=document.getElementById('grain'),ctx=c.getContext('2d');
+  function r(){
+    c.width=window.innerWidth;c.height=window.innerHeight;
+    const img=ctx.createImageData(c.width,c.height),d=img.data;
+    for(let i=0;i<d.length;i+=4){
+      d[i]=70;d[i+1]=45;d[i+2]=15;d[i+3]=Math.random()*11;
+    }
+    ctx.putImageData(img,0,0);
+  }
+  r();window.addEventListener('resize',r);
+})();
+
+/* PARTICLES — paint drips */
+(function(){
+  const c=document.getElementById('particles'),ctx=c.getContext('2d');
+  let W,H;
+  const C=['oklch(36% 0.148 28)','oklch(53% 0.110 46)','oklch(28% 0.100 28)','oklch(42% 0.130 32)'];
+  class D{
+    init(){
+      this.x=Math.random()*W;
+      this.y=Math.random()*H;
+      this.r=Math.random()*2+.8;
+      this.vy=Math.random()*.55+.15;
+      this.vx=(Math.random()-.5)*.18;
+      this.len=Math.random()*16+6;
+      this.c=C[0|Math.random()*C.length];
+      this.a=Math.random()*.09+.03;
+    }
+    update(){
+      this.x+=this.vx;this.y+=this.vy;
+      if(this.y>H+20){this.y=-20;this.x=Math.random()*W}
+    }
+    draw(){
+      ctx.save();ctx.globalAlpha=this.a;
+      ctx.strokeStyle=this.c;ctx.lineWidth=this.r*2;ctx.lineCap='round';
+      ctx.beginPath();
+      ctx.moveTo(this.x,this.y);
+      ctx.lineTo(this.x+this.vx*this.len,this.y-this.len);
+      ctx.stroke();ctx.restore();
+    }
+  }
+  let dp=[];
+  function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight}
+  function init(){dp=Array.from({length:38},()=>{const d=new D();d.init();return d})}
+  function loop(){ctx.clearRect(0,0,W,H);dp.forEach(d=>{d.update();d.draw()});requestAnimationFrame(loop)}
+  resize();init();loop();
+  window.addEventListener('resize',()=>{resize();init()});
+})();
+
+/* CURSOR */
+(function(){
+  const el=document.getElementById('csr');
+  let mx=0,my=0,cx=0,cy=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+  document.querySelectorAll('a,button,.sr').forEach(x=>{
+    x.addEventListener('mouseenter',()=>el.classList.add('big'));
+    x.addEventListener('mouseleave',()=>el.classList.remove('big'));
+  });
+  (function tick(){cx+=(mx-cx)*.12;cy+=(my-cy)*.12;el.style.left=cx+'px';el.style.top=cy+'px';requestAnimationFrame(tick)})();
+})();
+
+/* SCRAMBLE */
+(function(){
+  const S='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  function go(el){
+    const orig=el.dataset.scramble;let i=0;
+    const id=setInterval(()=>{
+      el.textContent=orig.split('').map((c,j)=>{
+        if(j<i)return orig[j];
+        if(c===' ')return ' ';
+        return /[ÀÂÄÉÈÊËÎÏÔÙÛÜÇ]/i.test(c)?c:S[0|Math.random()*S.length];
+      }).join('');
+      if(i>=orig.length)clearInterval(id);
+      i+=.5;
+    },38);
+  }
+  const ob=new IntersectionObserver(en=>en.forEach(e=>{if(e.isIntersecting)go(e.target)}),{threshold:.5});
+  document.querySelectorAll('[data-scramble]').forEach(el=>ob.observe(el));
+})();
+
+/* FADE UP */
+(function(){
+  const ob=new IntersectionObserver(en=>{
+    en.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');ob.unobserve(e.target)}});
+  },{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+  document.querySelectorAll('.fu').forEach((el,i)=>{el.style.transitionDelay=(i%7)*.065+'s';ob.observe(el)});
+})();
+
+/* 3D TILT */
+document.querySelectorAll('.tilt').forEach(el=>{
+  el.addEventListener('mousemove',e=>{
+    const r=el.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5;
+    const y=(e.clientY-r.top)/r.height-.5;
+    el.style.transform=`perspective(600px) rotateX(${-y*3.5}deg) rotateY(${x*3.5}deg)`;
+  });
+  el.addEventListener('mouseleave',()=>el.style.transform='');
+});
+
+/* NAV SCROLL */
+(function(){
+  const n=document.getElementById('nav');
+  window.addEventListener('scroll',()=>n.classList.toggle('on',window.scrollY>60),{passive:true});
+})();
+
+/* SMOOTH SCROLL */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+});
+</script>
+</body>
+</html>
